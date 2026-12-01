@@ -1,0 +1,16 @@
+name: macOS Interactive Porting of RPG-IV
+on:
+  workflow_dispatch: # Lets you trigger this manually from the GitHub UI
+
+jobs:
+  debug:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Berkeley DB 5
+        run: brew install berkeley-db@5
+
+      - name: Setup tmate session
+        uses: mxschmitt/action-tmate@v3
+        timeout-minutes: 60 # Automatically shuts down after 1 hour
