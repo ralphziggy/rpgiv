@@ -14,7 +14,7 @@ jobs:
       - name: Enable SSH and set temporary password
         run: |
           sudo systemsetup -setremotelogin on
-          echo "runner:rpg357!!" | sudo chpasswd
+          sudo dscl . -passwd /Users/runner 'rpg357!'
 
       - name: Start SSH tunnel
         run: |
