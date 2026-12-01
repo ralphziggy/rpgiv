@@ -13,4 +13,8 @@ jobs:
 
       - name: Setup tmate session
         uses: mxschmitt/action-tmate@v3
-        timeout-minutes: 60 # Automatically shuts down after 1 hour
+        with:
+          detached: true
+
+      - name: Keep runner alive
+        run: sleep 3600
