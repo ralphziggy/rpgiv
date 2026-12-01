@@ -1,6 +1,6 @@
 name: macOS Interactive Porting of RPG-IV
 on:
-  workflow_dispatch: # Lets you trigger this manually from the GitHub UI
+  workflow_dispatch:
 
 jobs:
   debug:
@@ -8,13 +8,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Berkeley DB 5
-        run: brew install berkeley-db@5
+      - name: Install dependencies
+        run: brew install berkeley-db@5 cloudflared
 
-      - name: Setup tmate session
-        uses: mxschmitt/action-tmate@v3
-        with:
-          detached: true
+      - name: Enable SSH and set temporary password
+        run: |
+          sudo systemsetup -setremotelogin on
+          echo "runner:rpg357!!" | sudo chpasswd
 
-      - name: Keep runner alive
-        run: sleep 3600
+      - name: Start SSH tunnel
+        run: |
+          cloudflared tunnel --url ssh://localhost:22 &
+          sleep 3600
